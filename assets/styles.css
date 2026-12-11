@@ -72,6 +72,19 @@ a {
   animation-duration: 22s;
 }
 
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(245, 245, 245, 0.9);
+  text-shadow: 0 0 6px rgba(45, 212, 191, 0.18);
+  user-select: none;
+  line-height: 1;
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 @keyframes dotsDrift {
   from {
     transform: translate3d(0, 0, 0);
@@ -90,6 +103,24 @@ a {
   }
 }
 
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--drift, 20px), 25vh, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.6), 55vh, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(var(--drift, 20px), 85vh, 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(360deg);
+  }
+}
+
 @media (max-width: 640px) {
   html {
     scroll-padding-top: 116px;
@@ -97,7 +128,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-layer {
+  .dot-layer,
+  .snowflake {
     animation: none;
   }
 
