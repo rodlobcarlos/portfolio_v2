@@ -14,7 +14,7 @@ Portfolio personal construido íntegramente en Python con [Reflex](https://refle
 - Descarga del CV en PDF desde la navbar y el hero.
 - Diseño responsive verificado en móvil, tablet y escritorio.
 - Tipografías Inter y JetBrains Mono; tema oscuro carbón con acentos teal y verde menta.
-- Fondo animado de puntos en movimiento diagonal (CSS puro, respeta `prefers-reduced-motion`).
+- Fondo animado de puntos en movimiento diagonal y copos de nieve (CSS puro, respeta `prefers-reduced-motion`).
 - Botones CTA con sombra dura menta/teal que se "hunden" al hover.
 - Pipeline CI/CD integrado y despliegue automatizado mediante contenedores Docker en Azure.
 
@@ -125,17 +125,16 @@ No hace falta tocar componentes para cambiar textos: edita `data.py` y el cambio
 ## Despliegue y Arquitectura Cloud
 
 El proyecto ha evolucionado de un despliegue manual a una infraestructura profesional en la nube, destacando las siguientes mejoras implementadas:
-- **Dockerización**: La aplicación está paquetizada mediante un Dockerfile multietapa (multi-stage). El contenedor compila el frontend estático y ejecuta la app en modo producción optimizado (--env prod --single-port).
-  
+
+- **Dockerización**: La aplicación está paquetizada mediante un `Dockerfile` multietapa (multi-stage). El contenedor compila el frontend estático y ejecuta la app en modo producción optimizado (`--env prod --single-port`).
 - **Automatización CI/CD**: Se ha configurado un pipeline en GitHub Actions. Con cada nuevo push a la rama principal, el entorno de integración continua construye automáticamente la nueva imagen de Docker y la publica en GitHub Container Registry (GHCR).
-  
-- **Alojamiento en Azure**: El contenedor de GHCR se despliega directamente en Azure Container Apps, aprovechando su capa de consumo gratuita para lograr un entorno de alta disponibilidad, rápido y a coste cero.Ejecución manual del contenedor en local:
-Si prefieres probar la imagen de producción en tu equipo:
+- **Alojamiento en Azure**: El contenedor de GHCR se despliega directamente en Azure Container Apps, aprovechando su capa de consumo gratuita para lograr un entorno de alta disponibilidad, rápido y a coste cero.
 
 **Ejecución manual del contenedor en local**:
 
 Si prefieres probar la imagen de producción en tu equipo:
-```
+
+```bash
 # 1. Construir la imagen
 docker build -t portfolio-reflex .
 
