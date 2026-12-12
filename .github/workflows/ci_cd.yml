@@ -40,20 +40,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Initialize Reflex
-        run: reflex init
-
-      - name: Compile validate
-        run: reflex compile --dry
-
-      - name: Reflex Cloud Deploy 
-        if: github.ref == 'refs/heads/main'
-        env:
-          REFLEX_AUTH_TOKEN: ${{ secrets.REFLEX_AUTH_TOKEN }}
-          PYTHONUNBUFFERED: "1"
-        run: |
-          reflex deploy --app-name "portfolio_v2" --project "7e1e10a4-9331-4418-a122-c73c9d70b3fa" --no-interactive --loglevel debug 2>&1 | tee deploy.log
-
   # Docker image build and push to GHCR
   docker_image:
     name: Push docker image
