@@ -185,6 +185,29 @@ CAREER = [
 
 PROJECTS = [
     {
+        "title": "API Serverless (Azure Container Apps + Terraform)",
+        "description": (
+            "Proyecto de aprendizaje/portfolio DevOps junior: una API ligera en "
+            "FastAPI empaquetada en Docker y desplegada en Azure Container Apps con infraestructura como código en Terraform."
+        ),
+        "tech": [
+            "Python",
+            "FastAPI",
+            "Terraform",
+            "Prometheus",
+            "Azure",
+            "Azure container apps",
+            "Azure Key Vault",
+            "GitHub Actions",
+            "Docker/GHCR",
+        ],
+        "github": "https://github.com/rodlobcarlos/api-serverless",
+        #"linkedin_devops": "https://www.linkedin.com/feed/update/urn:li:activity:7524784448567943169/",
+        "demo": None,
+        "icon": "git-branch",
+        "image": "api_serverless.png"
+    },
+    {
         "title": "Cloud-Native DevOps & SRE Showcase Platform",
         "description": (
             "Proyecto monorepo integral que reproduce a coste cero un ciclo de vida de desarrollo de software (SDLC) "
